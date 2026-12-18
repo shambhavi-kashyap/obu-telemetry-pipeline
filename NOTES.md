@@ -22,7 +22,7 @@ Each valid frame uses a SHA-256 unique key over (device_id, msg_id, device_ts_or
 
 ## 4. What Was Not Done & Why
 - **Sub-packaged multi-frame reassembly (bit 13):** Header length adjusts for sub-packages, but reassembly was omitted because no sub-packaged frames appeared in the dataset.
-- **Map trajectory rendering & live TCP listener:** Focused on deterministic batch ingestion, byte accounting, idempotency, and diagnostics within the 3-day budget.
+- **Map trajectory rendering & live TCP listener:** Focused on deterministic batch ingestion, byte accounting, idempotency, and diagnostics in the initial version.
 - **Batch COPY ingestion:** Row-by-row INSERT ... ON CONFLICT suffices for ~5,000 frames; production scale requires staged COPY upserts.
 
 ## 5. Where This Design Breaks at 3,300 Buses x 365 Days
