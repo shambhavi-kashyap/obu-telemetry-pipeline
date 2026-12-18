@@ -1,6 +1,6 @@
-# JT/T 808 — protocol reference for this exercise
+# JT/T 808 — Protocol Reference
 
-Relevant parts of the protocol required for the exercise. Please read the last section, **Known gaps** also.
+Overview of the JT/T 808 binary protocol frames, fields, and escaping rules implemented by this pipeline.
 
 ---
 
@@ -94,8 +94,7 @@ from the closing marker until after you have unescaped.
 
 The server is expected to answer registration with `0x8100` and everything else
 with a general response `0x8001`. **The server that produced these captures did
-not answer anything.** You are not asked to write a server, but it is worth
-knowing when you look at the data.
+not answer anything.** 
 
 ### `0x0100` registration body
 
@@ -227,5 +226,4 @@ device that produced these captures. Specifically:
   wrong is a bug in your parser. Where something decodes consistently but reads
   implausibly, treat it as a property of the fleet and write it down.
 
-Where the document and the data disagree, **the data wins**. Note it in
-`NOTES.md` when it happens; those notes are part of what we are assessing.
+Where the specification and observed capture data diverge, see NOTES.md for documented findings and parser decisions.
